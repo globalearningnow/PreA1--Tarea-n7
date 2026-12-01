@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-A1 · Prepara la Unidad 7 · ¿Dónde está?</title>
+<style>
+  :root{
+    --green-dark:#1B6B49; --green:#1B8A5A; --green-mid:#2A9466; --green-bright:#2BA36F; --green-pale:#BDE8CE;
+    --mint:#DCF6E7; --bg:#F0FBF4; --text:#1F2A25; --muted:#5E6F66;
+    --ok:#2BA36F; --bad:#C4622D; --white:#FFFFFF; --card-border:#C8F0D8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.45}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 40px}
+  header{background:var(--green-dark);color:var(--white);padding:28px 16px 24px;text-align:center}
+  .eyebrow{display:inline-block;background:var(--green-bright);color:var(--white);font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 14px;border-radius:20px;text-transform:uppercase}
+  h1{font-family:Cambria,Georgia,serif;font-size:34px;margin:12px 0 6px}
+  .sub{margin:0;opacity:.92}
+  .progress{max-width:860px;margin:18px auto 0;padding:0 16px}
+  .bar{height:10px;background:var(--green-pale);border-radius:6px;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;background:var(--green-bright);transition:width .4s}
+  .ptext{font-size:14px;color:var(--muted);text-align:right;margin-top:4px}
+  .warn{display:none;gap:10px;align-items:center;border:1px solid var(--bad);color:#7a3418;background:#FBEDE5;border-radius:12px;padding:10px 14px;margin-top:16px;font-size:14px}
+  .ico{width:22px;height:22px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .task{background:var(--white);border:1px solid var(--card-border);border-radius:16px;padding:22px 20px;margin-top:22px;box-shadow:0 2px 6px rgba(27,107,73,.07)}
+  .task h2{font-family:Cambria,Georgia,serif;color:var(--green-dark);font-size:24px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:17px;font-family:Calibri,Arial,sans-serif;font-weight:700;flex-shrink:0}
+  .tag{display:inline-block;background:var(--mint);color:var(--green-dark);font-size:13px;font-weight:700;padding:3px 12px;border-radius:14px;margin-bottom:10px}
+  .inst{margin:4px 0 2px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .inst .ico{color:var(--green)}
+  .en{margin:0 0 14px;font-size:14px;color:var(--muted);font-style:italic}
+  .play{border:none;background:var(--green);color:#fff;border-radius:24px;padding:8px 16px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .play .ico{width:18px;height:18px}
+  .play:hover{background:var(--green-dark)}
+  .actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .check{border:none;background:var(--green-dark);color:#fff;border-radius:10px;padding:10px 22px;font-size:16px;font-weight:700;cursor:pointer}
+  .check:hover{background:var(--green)}
+  .score{font-weight:700;color:var(--green-dark)}
+
+  :root{--amber:#C98A12}
+  .mark{font-weight:700;font-size:20px;min-width:20px}
+  .legendline{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:-4px 0 12px}
+  .legendline .bar{width:26px;height:6px;border-radius:3px;background:var(--amber)}
+
+  /* Tarea 1: posiciones */
+  .pos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .pcard{border:1px solid var(--card-border);border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .ptext{font-family:Cambria,Georgia,serif;font-weight:700;color:var(--text);font-size:16px;text-align:center;display:flex;align-items:center;gap:6px}
+  .ptext .oi{width:26px;height:26px;color:var(--green-dark)}
+  .stage{position:relative;width:180px;height:150px;background:var(--bg);border-radius:12px}
+  .box{position:absolute;left:60px;top:45px;width:60px;height:56px;border:2px solid var(--green-dark);border-radius:4px;background:#fff}
+  .box::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-7px;height:6px;border-radius:3px;background:var(--amber)}
+  .zone{position:absolute;border:2px dashed var(--green-pale);border-radius:10px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .zone:hover{border-color:var(--green-bright);background:rgba(43,163,111,.06)}
+  .zone .ico{width:26px;height:26px;color:var(--green-dark)}
+  .z-en{left:66px;top:51px;width:48px;height:44px;border-color:transparent}
+  .z-l{left:8px;top:47px;width:44px;height:52px}
+  .z-r{left:128px;top:47px;width:44px;height:52px}
+  .z-d{left:62px;top:110px;width:56px;height:34px}
+  .z-t{left:62px;top:6px;width:56px;height:34px}
+  .zone.on{border-style:solid;border-color:var(--green-dark);background:var(--mint)}
+  .pcard.ok{border-color:var(--ok);background:#F3FBF6} .pcard.bad{border-color:var(--bad);background:#FDF5F0}
+  .pcard.ok .zone.on{border-color:var(--ok)} .pcard.bad .zone.on{border-color:var(--bad);background:#FBEDE5}
+
+  /* Tarea 2: tarjetas rápidas */
+  .flash{border:1px solid var(--card-border);border-radius:16px;padding:18px;text-align:center;background:var(--bg)}
+  .fcount{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .fword{font-family:Cambria,Georgia,serif;font-size:32px;font-weight:700;color:var(--green-dark);margin:6px 0 14px}
+  .fopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:520px;margin:0 auto}
+  .fo{border:2px solid var(--green-pale);background:#fff;border-radius:14px;aspect-ratio:1/0.85;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--green-dark)}
+  .fo .ico{width:52px;height:52px;stroke-width:1.5}
+  .fo:hover{border-color:var(--green-mid)}
+  .fo.ok{border-color:var(--ok);background:#E3F6EB}
+  .fo.bad{border-color:var(--bad);background:#FBEDE5}
+  .fo:disabled{cursor:default}
+  .fnext{margin-top:14px;min-height:42px}
+  .fdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+  .fdot{width:12px;height:12px;border-radius:50%;background:var(--green-pale)}
+  .fdot.ok{background:var(--ok)} .fdot.bad{background:var(--bad)}
+  .ffeed{font-weight:700;min-height:22px;margin-top:8px}
+  .ffeed.ok{color:var(--ok)} .ffeed.bad{color:var(--bad)}
+
+  /* Tarea 3: plano */
+  .map-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+  .clues{display:flex;flex-direction:column;gap:8px}
+  .clue{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:1.35}
+  .clue b{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:12px;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+  .bchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;padding:10px;border:1px solid var(--card-border);border-radius:12px;background:var(--bg)}
+  .bchip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--green-mid);background:#fff;color:var(--green-dark);border-radius:20px;padding:5px 12px;font-size:15px;font-weight:700;cursor:pointer}
+  .bchip .ico{width:18px;height:18px}
+  .bchip.sel{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}
+  .bchip:disabled{opacity:.3;cursor:default}
+  .map{border:1px solid var(--card-border);border-radius:14px;padding:14px;background:#F7FCF9}
+  .mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+  .mrow.front{margin-bottom:6px}
+  .bld{position:relative;height:84px;border:2px dashed var(--green-pale);border-radius:8px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700;color:var(--green-dark);cursor:pointer;padding:4px}
+  .bld::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-8px;height:6px;border-radius:3px;background:var(--amber)}
+  .bld .ico{width:28px;height:28px}
+  .bld.fixed{border-style:solid;border-color:var(--green-dark);background:var(--mint);cursor:default}
+  .bld.full{border-style:solid;border-color:var(--green-mid)}
+  .bld.ready:not(.fixed):hover{border-color:var(--green-bright)}
+  .bld.ok{border-color:var(--ok);background:#E3F6EB} .bld.bad{border-color:var(--bad);background:#FBEDE5}
+  .street{margin-top:14px;background:#D9DED9;border-radius:6px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.2em;color:#5E6F66;padding:6px}
+
+  /* Tarea 4: tabla */
+  .matrix{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--card-border);border-radius:14px;overflow:hidden}
+  .matrix th{background:var(--bg);padding:8px 4px;font-size:12px;color:var(--green-dark);font-weight:700;vertical-align:bottom}
+  .matrix th .ico{display:block;margin:0 auto 4px;width:26px;height:26px}
+  .matrix td{border-top:1px solid var(--card-border);text-align:center;padding:8px 4px}
+  .matrix td.who{text-align:left;padding-left:12px;white-space:nowrap}
+  .whoin{display:flex;align-items:center;gap:8px}
+  .avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+  .avatar .ico{width:20px;height:20px}
+  .wname{font-weight:700;color:var(--green-dark)}
+  .cellb{width:30px;height:30px;border-radius:50%;border:2px solid var(--green-pale);background:#fff;cursor:pointer}
+  .cellb.on{background:var(--green-dark);border-color:var(--green-dark);box-shadow:inset 0 0 0 4px #fff}
+  tr.ok .cellb.on{background:var(--ok);border-color:var(--ok)} tr.bad .cellb.on{background:var(--bad);border-color:var(--bad)}
+  tr.ok .mark{color:var(--ok)} tr.bad .mark{color:var(--bad)}
+  .play.sm{padding:5px 10px;font-size:13px}
+  .final{background:var(--green-dark);color:#fff;border-radius:16px;padding:22px;margin-top:26px;text-align:center}
+  .final .big{font-family:Cambria,Georgia,serif;font-size:30px;margin:6px 0}
+  .final button{background:#fff;color:var(--green-dark);border:none;border-radius:10px;padding:9px 20px;font-weight:700;font-size:15px;cursor:pointer;margin-top:8px}
+  footer{text-align:center;color:var(--muted);margin-top:26px;font-family:Cambria,Georgia,serif;font-size:18px}
+  @media (max-width:700px){h1{font-size:27px}.pos{grid-template-columns:repeat(2,minmax(0,1fr))}.map-wrap{grid-template-columns:1fr}.fopts{grid-template-columns:repeat(2,minmax(0,1fr))}.matrix th{font-size:10px}.matrix th .ico{width:20px;height:20px}.cellb{width:24px;height:24px}}
+  @media (max-width:440px){.pos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1v-4zM20 15h-3v5h2a1 1 0 0 0 1-1v-4z"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <!-- objetos (Unidad 4) -->
+    <symbol id="o-movil" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="o-llaves" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><path d="M9.2 9.2l7.3 7.3M13.5 13.5l1.5-1.5M15.5 15.5l1.5-1.5"/><circle cx="17" cy="5.5" r="2.4"/><path d="M17 8v12M17 14.5h2.2M17 17.5h2.2"/></symbol>
+    <symbol id="o-libro" viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5zM5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5M9 7.5h6"/></symbol>
+    <symbol id="o-cartera" viewBox="0 0 24 24"><path d="M4 8h15a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 20H5.5A1.5 1.5 0 0 1 4 18.5zM4 8l11-3.5V8"/><rect x="14.5" y="11.5" width="6" height="4" rx="1"/></symbol>
+    <symbol id="o-gafas" viewBox="0 0 24 24"><circle cx="6.8" cy="13.5" r="3.6"/><circle cx="17.2" cy="13.5" r="3.6"/><path d="M10.4 13.2c1-1 2.2-1 3.2 0M3.3 12.5 2 9M20.7 12.5 22 9"/></symbol>
+    <symbol id="o-pasaporte" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><circle cx="12" cy="10.5" r="3.5"/><path d="M8.5 10.5h7M12 7c1.4 2 1.4 5 0 7M12 7c-1.4 2-1.4 5 0 7M9 17.5h6"/></symbol>
+    <!-- lugares -->
+    <symbol id="p-banco" viewBox="0 0 24 24"><path d="M3 9.5l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></symbol>
+    <symbol id="p-farmacia" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="p-supermercado" viewBox="0 0 24 24"><path d="M3 4h2.2l2.4 11h10.2l2.2-8H6.4"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></symbol>
+    <symbol id="p-panaderia" viewBox="0 0 24 24"><path d="M4 12a4.5 4.5 0 0 1 4.5-4.5h7A4.5 4.5 0 0 1 20 12v6.5H4zM9 10.5l-1 4M13 10.5l-1 4M17 10.5l-1 4"/></symbol>
+    <symbol id="p-hospital" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17.5" rx="1.5"/><path d="M12 7.5v6M9 10.5h6M10 21v-3.5h4V21"/></symbol>
+    <symbol id="p-estacion" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M8 21l2-5M16 21l-2-5"/><circle cx="9.5" cy="13" r=".8"/><circle cx="14.5" cy="13" r=".8"/></symbol>
+    <symbol id="p-aeropuerto" viewBox="0 0 24 24"><path d="M21 4L3 11l6.5 2.5L12 20l3-4.5 4 2.5z"/><path d="M9.5 13.5L21 4"/></symbol>
+    <symbol id="p-hotel" viewBox="0 0 24 24"><path d="M3 18.5V7M3 14h18v4.5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.7"/></symbol>
+    <symbol id="p-cafeteria" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol>
+    <symbol id="p-parque" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V21M8 21h8"/></symbol>
+    <symbol id="p-escuela" viewBox="0 0 24 24"><path d="M2.5 9.5L12 4.5l9.5 5-9.5 5zM6.5 11.7v4.8c3.3 2.2 7.7 2.2 11 0v-4.8M21.5 9.5v5"/></symbol>
+    <symbol id="p-oficina" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <span class="eyebrow">Pre-A1 · Español · Prepara la Unidad 7</span>
+  <h1>¿Dónde está?</h1>
+  <p class="sub">Los lugares de la ciudad y dónde están las cosas.</p>
+</header>
+<div class="progress"><div class="bar"><span id="bar"></span></div><div class="ptext" id="ptext">0 / 22</div></div>
+
+<div class="wrap">
+  <div class="warn" id="warn"><svg class="ico"><use href="#i-info"/></svg><span>Tu navegador no tiene voz en español. Abre esta página en Microsoft Edge o Google Chrome para escuchar el audio.</span></div>
+
+  <!-- TAREA 1 -->
+  <section class="task">
+    <h2><span class="num">1</span>¿Dónde está?</h2>
+    <span class="tag">Vocabulario: en, al lado de, delante de, detrás de</span>
+    <p class="inst"><svg class="ico"><use href="#i-target"/></svg>Lee la frase y toca el lugar correcto en el dibujo.</p>
+    <p class="en">Read the sentence and tap where the object goes. The drawing is seen from above: the square is <b>la caja</b> (the box).<br><b>en</b> = in · <b>al lado de</b> = next to · <b>delante de</b> = in front of · <b>detrás de</b> = behind</p>
+    <div class="legendline"><span class="bar"></span>La barra ámbar es el frente de la caja (delante).</div>
+    <div class="pos" id="pos"></div>
+    <div class="actions"><button class="check" data-task="1">Comprobar</button><span class="score" id="s1"></span></div>
+  </section>
+
+  <!-- TAREA 2 -->
+  <section class="task">
+    <h2><span class="num">2</span>Tarjetas rápidas</h2>
+    <span class="tag">Vocabulario: los lugares de la ciudad</span>
+    <p class="inst"><svg class="ico"><use href="#i-bolt"/></svg>Lee el lugar y toca la imagen correcta. ¡Rápido!</p>
+    <p class="en">Read the place and tap the right picture. There are 8 cards.</p>
+    <div class="flash" id="flash">
+      <div class="fcount" id="fcount"></div>
+      <div class="fword" id="fword"></div>
+      <div class="fopts" id="fopts"></div>
+      <div class="ffeed" id="ffeed"></div>
+      <div class="fnext"><button class="check" id="fnext" style="display:none">Siguiente →</button></div>
+      <div class="fdots" id="fdots"></div>
+    </div>
+    <div class="actions"><span class="score" id="s2"></span></div>
+  </section>
+
+  <!-- TAREA 3 -->
+  <section class="task">
+    <h2><span class="num">3</span>El plano del barrio</h2>
+    <span class="tag">Leer: los lugares y las posiciones</span>
+    <p class="inst"><svg class="ico"><use href="#i-map"/></svg>Lee las pistas y pon cada lugar en el plano.</p>
+    <p class="en">Read the clues. Tap a place, then tap its building on the map. La estación and la escuela are already on the map.</p>
+    <div class="map-wrap">
+      <div>
+        <div class="clues" id="clues"></div>
+        <div class="bchips" id="bchips"></div>
+      </div>
+      <div class="map">
+        <div class="mrow" id="rowB"></div>
+        <div class="mrow front" id="rowF"></div>
+        <div class="street">CALLE MAYOR</div>
+      </div>
+    </div>
+    <div class="actions"><button class="check" data-task="3">Comprobar</button><span class="score" id="s3"></span></div>
+  </section>
+
+  <!-- TAREA 4 -->
+  <section class="task">
+    <h2><span class="num">4</span>Mensajes de voz</h2>
+    <span class="tag">Escuchar: ¿dónde estás?</span>
+    <p class="inst"><svg class="ico"><use href="#i-table"/></svg>Escucha los mensajes. ¿Dónde está cada persona? Marca en la tabla.</p>
+    <p class="en">Listen to each voice message and mark where the person is: one place for each person.</p>
+    <table class="matrix" id="matrix"></table>
+    <div class="actions"><button class="check" data-task="4">Comprobar</button><span class="score" id="s4"></span></div>
+  </section>
+
+  <div class="final">
+    <div>Tu puntuación total</div>
+    <div class="big" id="total">0 / 22</div>
+    <div id="msg">Haz las cuatro tareas y pulsa «Comprobar».</div>
+    <button id="reset">Empezar otra vez</button>
+  </div>
+
+  <footer>¡Nos vemos en clase! — Fernanda.</footer>
+</div>
+
+<script>
+(function(){
+  const icon = (id) => '<svg class="ico"><use href="#'+id+'"/></svg>';
+  const el = (tag, cls, txt) => { const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+  /* ---------- VOZ (automática: mujer / hombre) ---------- */
+  const synth = window.speechSynthesis;
+  let vF = null, vM = null, fakeMale = false;
+  const FEMALE = /\b(elvira|luc[ií]a|helena|laura|m[oó]nica|paulina|marisol|abril|esperanza|ximena|triana|irene|estrella|dalia|elena|sof[ií]a|camila|catalina|salom[eé]|valentina|beatriz|candela|carlota|nuria|larissa|lola|marta|mar[ií]a|renata|yolanda|karina|andrea|tania|nora|carla|google español|female|mujer)\b/i;
+  const MALE = /\b([aá]lvaro|jorge|pablo|diego|ra[uú]l|enrique|arnau|dar[ií]o|tom[aá]s|juan|carlos|gonzalo|manuel|alonso|andr[eé]s|gerardo|lorenzo|cristian|federico|emilio|sa[uú]l|el[ií]as|alex|mateo|pedro|rodrigo|roberto|javier|luis|marcelo|mario|sergio|v[ií]ctor|yago|rafael|jos[eé]|nil|teo|luciano|alberto|francisco|miguel|antonio|male|hombre)\b/i;
+  function quality(v){
+    let q = 0;
+    if(/natural|neural|online/i.test(v.name)) q += 100;
+    if(/premium|enhanced|mejorada/i.test(v.name)) q += 80;
+    if(/google/i.test(v.name)) q += 60;
+    if(/^es[-_]ES/i.test(v.lang)) q += 30;
+    if(!v.localService) q += 5;
+    return q;
+  }
+  function loadVoices(){
+    if(!synth) return;
+    const all = synth.getVoices();
+    const es = all.filter(v => /^es/i.test(v.lang)).sort((a,b)=>quality(b)-quality(a));
+    const mal = es.filter(v => MALE.test(v.name) && !/female/i.test(v.name));
+    let fem = es.filter(v => FEMALE.test(v.name) && !mal.includes(v));
+    if(!fem.length) fem = es.filter(v => !mal.includes(v));
+    vF = fem[0] || es[0] || null;
+    vM = mal[0] || vF;
+    fakeMale = !mal.length;
+    document.getElementById('warn').style.display = (all.length && !es.length) ? 'flex' : 'none';
+  }
+  if(!synth){ document.getElementById('warn').style.display='flex'; }
+  else { loadVoices(); synth.onvoiceschanged = loadVoices; }
+
+  let curBtn = null, token = 0, st = null;
+  function setBtn(b, state){
+    if(!b) return;
+    b.dataset.state = state;
+    b.innerHTML = (state==='playing' ? icon('i-pause')+'Pausa' : state==='paused' ? icon('i-play')+'Seguir' : icon('i-speaker')+b.dataset.label);
+  }
+  function finish(my){ if(my !== token) return; setBtn(curBtn,'idle'); curBtn = null; st = null; }
+  function next(my){
+    if(!st || my !== token) return;
+    if(st.idx >= st.lines.length){ finish(my); return; }
+    const l = st.lines[st.idx];
+    const u = new SpeechSynthesisUtterance(l.t);
+    u.rate = l.r || 0.92; u.pitch = 1;
+    const v = l.v === 'M' ? vM : vF;
+    if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'es-ES'; }
+    if(l.v === 'M' && fakeMale) u.pitch = 0.8;
+    u.onend = () => {
+      if(!st || my !== token) return;
+      st.idx++;
+      if(st.paused) return;
+      st.timer = setTimeout(()=>next(my), st.lines.length > 1 ? 350 : 0);
+    };
+    synth.speak(u);
+  }
+  function say(lines, btn){
+    if(!synth) return;
+    if(btn && btn === curBtn && st){
+      if(btn.dataset.state === 'playing'){ st.paused = true; clearTimeout(st.timer); if(synth.speaking) synth.pause(); setBtn(btn,'paused'); return; }
+      if(btn.dataset.state === 'paused'){ st.paused = false; setBtn(btn,'playing'); if(synth.paused) synth.resume(); else next(token); return; }
+    }
+    synth.cancel(); if(st) clearTimeout(st.timer);
+    setBtn(curBtn,'idle');
+    const my = ++token; curBtn = btn || null; setBtn(curBtn,'playing');
+    st = {lines, idx:0, paused:false, timer:null};
+    next(my);
+  }
+  const playBtn = (label) => { const b = el('button','play'); b.dataset.label = label; setBtn(b,'idle'); return b; };
+
+
+  /* ---------- PUNTUACIÓN ---------- */
+  const scores = {1:0,2:0,3:0,4:0};
+  const TOTAL = 22;
+  function updateTotal(){
+    const s = scores[1]+scores[2]+scores[3]+scores[4];
+    document.getElementById('total').textContent = s+' / '+TOTAL;
+    document.getElementById('ptext').textContent = s+' / '+TOTAL;
+    document.getElementById('bar').style.width = (s/TOTAL*100)+'%';
+    document.getElementById('msg').textContent =
+      s===TOTAL ? '¡Perfecto! Ya estás preparado/a para la Unidad 7.' :
+      s>=16 ? '¡Muy bien! Repasa los errores y vuelve a comprobar.' :
+      s>0 ? '¡Buen comienzo! Repite las tareas y vuelve a comprobar.' : 'Haz las cuatro tareas y pulsa «Comprobar».';
+  }
+
+  /* ---------- TAREA 1: posiciones ---------- */
+  const T1 = [
+    {o:'movil', t:'El móvil está en la caja.', a:['en']},
+    {o:'llaves', t:'Las llaves están detrás de la caja.', a:['t']},
+    {o:'libro', t:'El libro está delante de la caja.', a:['d']},
+    {o:'cartera', t:'La cartera está al lado de la caja.', a:['l','r']},
+    {o:'gafas', t:'Las gafas están delante de la caja.', a:['d']},
+    {o:'pasaporte', t:'El pasaporte está detrás de la caja.', a:['t']}
+  ];
+  const pos = document.getElementById('pos');
+  T1.forEach(it=>{
+    const c = el('div','pcard'); c.dataset.ans = it.a.join(',');
+    const tx = el('div','ptext'); tx.innerHTML = '<span class="oi">'+icon('o-'+it.o)+'</span>'; tx.appendChild(document.createTextNode(it.t)); c.appendChild(tx);
+    const st = el('div','stage'); st.appendChild(el('div','box'));
+    ['t','l','en','r','d'].forEach(z=>{
+      const b = el('button','zone z-'+z); b.dataset.z = z; b.setAttribute('aria-label',z);
+      b.addEventListener('click',()=>{ st.querySelectorAll('.zone').forEach(x=>{ x.classList.remove('on'); x.innerHTML=''; }); b.classList.add('on'); b.innerHTML = icon('o-'+it.o); c.classList.remove('ok','bad'); });
+      st.appendChild(b);
+    });
+    c.appendChild(st); pos.appendChild(c);
+  });
+
+  /* ---------- TAREA 2: tarjetas rápidas ---------- */
+  const PLACES = {banco:'el banco', farmacia:'la farmacia', supermercado:'el supermercado', panaderia:'la panadería', hospital:'el hospital', estacion:'la estación',
+                  aeropuerto:'el aeropuerto', hotel:'el hotel', cafeteria:'la cafetería', parque:'el parque', escuela:'la escuela', oficina:'la oficina'};
+  const ROUNDS = shuffle(['banco','farmacia','supermercado','panaderia','hospital','estacion','hotel','oficina']);
+  let round = 0, right = 0;
+  const fword = document.getElementById('fword'), fopts = document.getElementById('fopts'), fcount = document.getElementById('fcount'),
+        ffeed = document.getElementById('ffeed'), fnext = document.getElementById('fnext'), fdots = document.getElementById('fdots');
+  ROUNDS.forEach(()=>fdots.appendChild(el('span','fdot')));
+  function showRound(){
+    const k = ROUNDS[round];
+    fcount.textContent = 'Tarjeta '+(round+1)+' de '+ROUNDS.length;
+    fword.textContent = PLACES[k]; ffeed.textContent=''; ffeed.className='ffeed'; fnext.style.display='none';
+    fopts.innerHTML='';
+    const others = shuffle(Object.keys(PLACES).filter(x=>x!==k)).slice(0,3);
+    shuffle([k].concat(others)).forEach(o=>{
+      const b = el('button','fo'); b.innerHTML = icon('p-'+o); b.dataset.k = o; b.setAttribute('aria-label',PLACES[o]);
+      b.addEventListener('click',()=>{
+        const ok = o === k;
+        fopts.querySelectorAll('.fo').forEach(x=>{ x.disabled = true; if(x.dataset.k===k) x.classList.add('ok'); });
+        if(!ok) b.classList.add('bad');
+        fdots.children[round].classList.add(ok?'ok':'bad');
+        if(ok) right++;
+        ffeed.textContent = ok ? '¡Correcto!' : 'Es esta imagen.'; ffeed.className = 'ffeed '+(ok?'ok':'bad');
+        scores[2] = right; document.getElementById('s2').textContent = right+' / '+ROUNDS.length; updateTotal();
+        if(round < ROUNDS.length-1){ fnext.style.display='inline-block'; }
+        else { ffeed.textContent += '  ·  ¡Terminado! '+right+' / '+ROUNDS.length; }
+      });
+      fopts.appendChild(b);
+    });
+  }
+  fnext.addEventListener('click',()=>{ round++; showRound(); });
+  showRound();
+
+  /* ---------- TAREA 3: plano ---------- */
+  // filas: B = detrás (lejos de la calle), F = delante (al lado de la calle)
+  const SLOTS = {B1:null, B2:null, B3:'escuela', F1:'estacion', F2:null, F3:null};
+  const SOL = {F2:'banco', B1:'parque', F3:'farmacia', B2:'hotel'};
+  const CLUES = ['El banco está al lado de la estación.','El parque está detrás de la estación.','La farmacia está delante de la escuela.','El hotel está al lado de la escuela.'];
+  const clues = document.getElementById('clues');
+  CLUES.forEach((c,i)=>{ const d = el('div','clue'); d.innerHTML = '<b>'+(i+1)+'</b><span>'+c+'</span>'; clues.appendChild(d); });
+  const bchips = document.getElementById('bchips');
+  let selB = null; const bldEls = {}; const placedB = {};
+  ['banco','parque','farmacia','hotel'].forEach(k=>{
+    const b = el('button','bchip'); b.dataset.k = k; b.innerHTML = icon('p-'+k) + PLACES[k];
+    b.addEventListener('click',()=>{ if(selB===b){ b.classList.remove('sel'); selB=null; readyMap(false); return; } if(selB) selB.classList.remove('sel'); selB=b; b.classList.add('sel'); readyMap(true); });
+    bchips.appendChild(b);
+  });
+  function readyMap(on){ Object.values(bldEls).forEach(x=>x.classList.toggle('ready',on)); }
+  function drawBld(id){
+    const d = bldEls[id], k = SLOTS[id] || placedB[id];
+    d.innerHTML = k ? icon('p-'+k) + '<span>'+PLACES[k]+'</span>' : '<span style="color:var(--muted);font-weight:400">?</span>';
+    d.classList.toggle('full', !!placedB[id]);
+  }
+  function mkBld(id){
+    const d = el('button','bld'+(SLOTS[id]?' fixed':'')); d.dataset.id = id; bldEls[id] = d;
+    if(!SLOTS[id]) d.addEventListener('click',()=>{
+      document.getElementById('s3').textContent=''; Object.values(bldEls).forEach(x=>x.classList.remove('ok','bad'));
+      if(!selB){ if(placedB[id]){ bchips.querySelector('[data-k="'+placedB[id]+'"]').disabled=false; delete placedB[id]; drawBld(id); } return; }
+      const k = selB.dataset.k;
+      if(placedB[id]) bchips.querySelector('[data-k="'+placedB[id]+'"]').disabled=false;
+      placedB[id] = k; selB.disabled = true; selB.classList.remove('sel'); selB = null; readyMap(false); drawBld(id);
+    });
+    drawBld(id); return d;
+  }
+  ['B1','B2','B3'].forEach(id=>document.getElementById('rowB').appendChild(mkBld(id)));
+  ['F1','F2','F3'].forEach(id=>document.getElementById('rowF').appendChild(mkBld(id)));
+
+  /* ---------- TAREA 4: mensajes de voz ---------- */
+  const COLS = ['panaderia','aeropuerto','parque','hospital','hotel','cafeteria'];
+  const T4 = [
+    {name:'Ana', v:'F', c:'#C98A12', a:'panaderia', t:'Hola, soy Ana. Estoy en la panadería.'},
+    {name:'Diego', v:'M', c:'#1B8A5A', a:'aeropuerto', t:'Hola, soy Diego. Estoy en el aeropuerto, en Madrid.'},
+    {name:'Carmen', v:'F', c:'#C98A12', a:'parque', t:'Soy Carmen. Mis hijos y yo estamos en el parque.'},
+    {name:'Luis', v:'M', c:'#1B8A5A', a:'hotel', t:'Hola, soy Luis. Estoy en el hotel. Es muy bonito.'}
+  ];
+  const matrix = document.getElementById('matrix');
+  const thead = el('tr'); thead.appendChild(el('th',null,''));
+  COLS.forEach(k=>{ const th = el('th'); th.innerHTML = icon('p-'+k) + PLACES[k].replace(/^(el|la) /,''); thead.appendChild(th); });
+  thead.appendChild(el('th',null,'')); matrix.appendChild(thead);
+  T4.forEach(it=>{
+    const tr = el('tr'); tr.dataset.ans = it.a;
+    const td = el('td','who'); const w = el('div','whoin');
+    const av = el('span','avatar'); av.style.background = it.c; av.innerHTML = icon('i-person'); w.appendChild(av);
+    w.appendChild(el('span','wname',it.name));
+    const b = playBtn(''); b.classList.add('sm'); b.addEventListener('click',()=>say([{t:it.t, v:it.v, r:0.88}], b)); w.appendChild(b);
+    td.appendChild(w); tr.appendChild(td);
+    COLS.forEach(k=>{
+      const c = el('td'); const cb = el('button','cellb'); cb.dataset.k = k; cb.setAttribute('aria-label', it.name+': '+PLACES[k]);
+      cb.addEventListener('click',()=>{ tr.querySelectorAll('.cellb').forEach(x=>x.classList.remove('on')); cb.classList.add('on'); tr.classList.remove('ok','bad'); tr.querySelector('.mark').textContent=''; });
+      c.appendChild(cb); tr.appendChild(c);
+    });
+    const m = el('td'); m.appendChild(el('span','mark')); tr.appendChild(m);
+    matrix.appendChild(tr);
+  });
+
+  /* ---------- COMPROBAR ---------- */
+  document.querySelectorAll('.check[data-task]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const t = btn.dataset.task; let n=0, max=0;
+      if(t==='1'){
+        max = T1.length;
+        pos.querySelectorAll('.pcard').forEach(c=>{ const on = c.querySelector('.zone.on'); const ok = on && c.dataset.ans.split(',').includes(on.dataset.z); c.classList.remove('ok','bad'); c.classList.add(ok?'ok':'bad'); if(ok) n++; });
+      }
+      if(t==='3'){
+        max = 4;
+        Object.keys(SOL).forEach(id=>{ const ok = placedB[id] === SOL[id]; bldEls[id].classList.remove('ok','bad'); bldEls[id].classList.add(ok?'ok':'bad'); if(ok) n++; });
+        Object.keys(placedB).forEach(id=>{ if(!SOL[id]) bldEls[id].classList.add('bad'); });
+      }
+      if(t==='4'){
+        max = T4.length;
+        matrix.querySelectorAll('tr[data-ans]').forEach(tr=>{ const on = tr.querySelector('.cellb.on'); const ok = on && on.dataset.k === tr.dataset.ans; tr.classList.remove('ok','bad'); tr.classList.add(ok?'ok':'bad'); tr.querySelector('.mark').textContent = ok?'✓':'✗'; if(ok) n++; });
+      }
+      scores[t]=n;
+      document.getElementById('s'+t).textContent = n+' / '+max;
+      updateTotal();
+    });
+  });
+  document.getElementById('reset').addEventListener('click',()=>location.reload());
+})();
+</script>
+</body>
+</html>
